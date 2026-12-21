@@ -1,0 +1,14 @@
+# Secrets / local config — never commit
+.env
+.env.*
+!.env.example
+wrangler.toml
+.dev.vars
+config.php
+deploy/hostinger/config.php
+
+# Local tooling / OS
+.wrangler/
+node_modules/
+.DS_Store
+*.log

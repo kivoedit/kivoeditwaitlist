@@ -1,0 +1,17 @@
+# Copy to wrangler.toml (or set the same values in the Cloudflare dashboard).
+# Do not commit real secrets. ADMIN_EMAILS is an allowlist, not a secret, but
+# confirm the spelling before launch.
+name = "kivoeditwaitlist"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-22"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kivoedit-waitlist"
+database_id = "TODO-REPLACE-WITH-D1-DATABASE-ID"
+
+[vars]
+# TODO confirm spelling: Ritam spoke this as "Kivo Edit one at Gmail dot com".
+ADMIN_EMAILS = "kivoedit1@gmail.com"
+# Set RATE_LIMIT_SALT as an encrypted secret instead:
+#   wrangler pages secret put RATE_LIMIT_SALT

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KivoEdit — Waitlist Admin</title>
+<style>
+body{margin:0;background:#050505;color:#eee;font:15px/1.55 system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:26px;margin:0 0 6px}.sub{color:#aaa;margin:0 0 26px}
+.card{border:1px solid #2a2a2a;border-radius:16px;padding:22px;background:#0d0d0d}
+input,button{font:inherit;border-radius:10px}
+input{background:#000;border:1px solid #333;color:#fff;padding:12px 14px;width:100%;box-sizing:border-box}
+button{background:#fff;color:#000;border:0;padding:12px 18px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:#eee;border:1px solid #333}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#ff8a8a;min-height:1.4em}.ok{color:#9fe8a9}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #222;vertical-align:top;word-break:break-word}
+th{color:#999;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hidden{display:none}
+</style></head><body><div class="wrap">
+<h1>KivoEdit Waitlist Admin</h1>
+<p class="sub">Admin only. A login code is emailed to the admin Gmail.</p>
+
+<div class="card" id="login">
+  <div class="row"><button id="send">Email me a login code</button></div>
+  <p class="ok" id="sent"></p>
+  <label for="code">6-digit code</label>
+  <div class="row" style="margin-top:8px">
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="max-width:180px">
+    <button id="verify">Sign in</button>
+  </div>
+  <p class="err" id="err"></p>
+</div>
+
+<div class="card hidden" id="panel">
+  <div class="row">
+    <strong id="count"></strong>
+    <input id="q" placeholder="Search name, email, Instagram…" style="max-width:320px">
+    <button class="ghost" id="csv">Export CSV</button>
+    <button class="ghost" id="logout">Sign out</button>
+  </div>
+  <div style="overflow:auto"><table><thead><tr>
+    <th>#</th><th>Name</th><th>Email</th><th>Instagram</th><th>Creates</th><th>Joined (UTC)</th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id); let subs=[];
+async function api(body){
+  const r=await fetch('/api/admin.php',{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({ok:false,error:'Bad response'}));
+  if(!r.ok||!d.ok) throw new Error(d.error||'Request failed');
+  return d;
+}
+function render(){
+  const q=$('q').value.toLowerCase();
+  const list=subs.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));
+  $('count').textContent=subs.length+' sign-ups';
+  $('rows').innerHTML=list.map(s=>'<tr><td>'+s.id+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.email)+'</td><td>'+esc(s.instagram)+'</td><td>'+esc(s.creates)+'</td><td>'+esc(s.created_at)+'</td></tr>').join('');
+}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+  try{ const d=await api(); subs=d.submissions||[];
+    $('login').classList.add('hidden'); $('panel').classList.remove('hidden'); render();
+  }catch(e){ /* stay on login */ }
+}
+$('send').onclick=async()=>{ $('err').textContent='';
+  try{ await api({action:'request_code'}); $('sent').textContent='Code sent to the admin Gmail. Check inbox (and spam).'; }
+  catch(e){ $('err').textContent=e.message; } };
+$('verify').onclick=async()=>{ $('err').textContent='';
+  try{ await api({action:'verify',code:$('code').value.trim()}); await load(); }
+  catch(e){ $('err').textContent=e.message; } };
+$('logout').onclick=async()=>{ await api({action:'logout'}).catch(()=>{}); location.reload(); };
+$('q').oninput=render;
+$('csv').onclick=()=>{
+  const head='id,name,email,instagram,creates,page,referrer,created_at\n';
+  const body=subs.map(s=>[s.id,s.name,s.email,s.instagram,s.creates,s.page,s.referrer,s.created_at]
+    .map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([head+body],{type:'text/csv'}));
+  a.download='kivoedit-waitlist.csv'; a.click(); URL.revokeObjectURL(a.href);
+};
+load();
+</script></body></html>
