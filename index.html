@@ -282,7 +282,7 @@ html.about-first{overflow:hidden}
   <nav>
     <a class="brand" href="#top" aria-label="KivoEdit home"><svg viewBox="0 0 512 512" aria-hidden="true"><rect x="56" y="56" width="400" height="400" rx="96" fill="none" stroke="#DDDDDD" stroke-width="28"/><path d="M210 150v212M340 150L222 256l118 106" fill="none" stroke="#DDDDDD" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>KIVOEDIT</span></a>
     <div class="nav-r">
-      <a class="navlink" href="#waitlist">Waitlist</a>
+      <a class="navlink" href="#about" id="about-link">About us</a>
       <a class="pill" href="#waitlist">Join the waitlist <i>›</i></a>
     </div>
   </nav>
@@ -295,7 +295,6 @@ html.about-first{overflow:hidden}
       <a class="cta" href="#waitlist" id="cta">Join the waitlist</a>
     </div>
     <p class="proof in" style="animation-delay:1.25s"><span class="faces" aria-hidden="true"><img src="https://cdn.pixabay.com/photo/2024/04/08/10/36/podcast-8683196_1280.jpg" alt="" width="26" height="26"><img src="https://cdn.pixabay.com/photo/2025/10/27/04/36/podcast-9919190_1280.jpg" alt="" width="26" height="26"><img src="https://cdn.pixabay.com/photo/2022/11/23/06/19/woman-7611248_1280.jpg" alt="" width="26" height="26"></span><span>Join Over <b>50+</b> Creators</span></p>
-    <p class="proof in" style="animation-delay:1.35s;margin-top:14px"><span><b>30–50</b> clips per video &nbsp;·&nbsp; <b>YouTube</b> links supported &nbsp;·&nbsp; <b>Captions</b> included</span></p>
     <div class="features in" style="animation-delay:1.35s" aria-label="What KivoEdit does"><span>Paste a YouTube link</span><span>30, 40, 50 clips — you choose</span><span>Trending moments found for you</span><span>Word-by-word captions</span><span>AI video editor</span><span>Ready for Shorts &amp; Reels</span></div>
   </div>
 
@@ -304,26 +303,11 @@ html.about-first{overflow:hidden}
 <main>
 
 
-  <section class="creators" aria-labelledby="cr-title">
-    <h2 id="cr-title">Made for creators who post every day</h2>
-    <p class="sub">Streamers, podcasters and YouTubers turn one long video into a month of Shorts and Reels with KivoEdit.</p>
-    <div class="cr-grid">
-      <figure><img src="https://cdn.pixabay.com/photo/2025/10/27/04/36/podcast-9919190_1280.jpg" alt="Creator recording a podcast in a studio" loading="lazy"></figure>
-      <figure><img src="https://cdn.pixabay.com/photo/2024/04/08/10/36/podcast-8683196_1280.jpg" alt="Creator filming video content with a camera" loading="lazy"></figure>
-      <figure><img src="https://cdn.pixabay.com/photo/2019/07/29/21/27/filming-4371566_1280.jpg" alt="Creator streaming with a microphone and headphones" loading="lazy"></figure>
-      <figure><img src="https://cdn.pixabay.com/photo/2022/11/23/06/19/woman-7611248_1280.jpg" alt="Creator filming with a smartphone stabilizer" loading="lazy"></figure>
-    </div>
-    <div class="founder">
-      <div class="founder-mark" aria-hidden="true">RD</div>
-      <div><p class="founder-role">Founder</p><p class="founder-name">Ritam Das</p>
-      <p class="founder-note">Building KivoEdit so one long video can become 30, 40, 50 trending clips — without hours in a timeline.</p></div>
-    </div>
-  </section>
 
   <section class="list" id="waitlist" aria-labelledby="wl-title">
     <canvas id="stars" aria-hidden="true"></canvas>
-    <h2 id="wl-title">Be first in</h2>
-    <p class="sub">Join the KivoEdit waitlist</p>
+    <h2 id="wl-title">Become visible</h2>
+    <p class="sub">Join the waitlist</p>
 
     <form id="wl" novalidate>
       <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" required maxlength="80"></div>
@@ -355,6 +339,14 @@ html.about-first{overflow:hidden}
 
 <footer>
   <p class="foot-brand">KIVOEDIT</p>
+  <div class="follow">
+    <p class="lbl">Follow</p>
+    <div class="socials">
+      <a href="#about" class="about-open"><span>Founder</span><small>Ritam Das</small></a>
+      <a href="#waitlist"><span>KivoEdit</span><small>Join the waitlist</small></a>
+      <a href="#about" class="about-open"><span>Co-founder</span><small>Coming soon</small></a>
+    </div>
+  </div>
   <div class="foot-legal">
     <svg class="foot-mark" viewBox="0 0 512 512" aria-hidden="true"><rect x="56" y="56" width="400" height="400" rx="96" fill="none" stroke="#DDDDDD" stroke-width="28"/><path d="M210 150v212M340 150L222 256l118 106" fill="none" stroke="#DDDDDD" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="legal-links"><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></div>
@@ -364,6 +356,39 @@ html.about-first{overflow:hidden}
 </footer>
 
 
+
+<section class="about" id="about" hidden aria-labelledby="about-title" role="dialog" aria-modal="true">
+  <canvas id="astars" aria-hidden="true"></canvas>
+  <div class="about-in">
+    <div class="about-bar">
+      <span class="brand" aria-hidden="true"><span>KIVOEDIT</span></span>
+      <button class="close" type="button" id="about-close">Close</button>
+    </div>
+    <header class="about-head">
+      <p class="kicker rv" style="--d:.1s">About us</p>
+      <h2 class="rv" id="about-title" style="--d:.18s">The team behind your clips</h2>
+      <p class="rv" style="--d:.26s">Building KivoEdit so one long video becomes 30, 40, 50 trending clips — with many editing options, and no hours in a timeline.</p>
+    </header>
+    <div class="team">
+      <article class="person rv" style="--d:.36s">
+        <div class="shot"><img src="https://cdn.pixabay.com/photo/2024/04/08/10/36/podcast-8683196_1280.jpg" alt="Creator recording" width="360" height="360" loading="lazy"></div>
+        <div class="p-head">
+          <span class="role">Founder</span>
+          <h3>Ritam Das</h3>
+          <p class="tag">Turns long videos into trending short-form clips.</p>
+        </div>
+        <div class="p-rest">
+          <p class="bio">Ritam is building KivoEdit, an AI clipping tool: paste a long video or a YouTube link, choose 30, 40 or 50 clips, and get trending short-form videos ready for Shorts and Reels — captions and editing options included.</p>
+          <div class="stats"><div class="stat"><b>50</b><span>clips from one long video</span></div><div class="stat"><b>YT</b><span>YouTube links supported</span></div><div class="stat"><b>AI</b><span>trending moments found for you</span></div></div>
+        </div>
+      </article>
+    </div>
+    <div class="about-cta rv" style="--d:.56s">
+      <h3>Your clips could be next</h3>
+      <a class="cta about-join" href="#waitlist" id="about-join">Join the waitlist</a>
+    </div>
+  </div>
+</section>
 
 <script src="assets/sound.js" defer></script>
 <script>
@@ -517,6 +542,19 @@ form.addEventListener('submit', async e => {
     go.disabled = false; go.textContent = 'Join the waitlist';
   }
 });
+</script>
+
+<script>
+(() => {
+  const about=document.getElementById('about');
+  const open=e=>{if(e)e.preventDefault();about.hidden=false;requestAnimationFrame(()=>about.classList.add('open'));document.documentElement.style.overflow='hidden';};
+  const close=()=>{about.classList.remove('open');document.documentElement.style.overflow='';setTimeout(()=>about.hidden=true,220);};
+  document.getElementById('about-link').addEventListener('click',open);
+  document.querySelectorAll('.about-open').forEach(a=>a.addEventListener('click',open));
+  document.getElementById('about-close').addEventListener('click',close);
+  document.getElementById('about-join').addEventListener('click',close);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!about.hidden)close();});
+})();
 </script>
 </body>
 </html>
